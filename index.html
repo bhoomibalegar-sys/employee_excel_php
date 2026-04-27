@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Employee Excel Manager</title>
+
+<style>
+    body {
+        margin: 0;
+        font-family: 'Segoe UI', sans-serif;
+        background: linear-gradient(135deg, #667eea, #764ba2);
+        color: #fff;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+    }
+
+    .container {
+        background: rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(10px);
+        padding: 40px;
+        border-radius: 20px;
+        width: 400px;
+        text-align: center;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    }
+
+    h1 {
+        margin-bottom: 20px;
+    }
+
+    .upload-box {
+        border: 2px dashed #fff;
+        padding: 20px;
+        border-radius: 10px;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    .upload-box:hover {
+        background: rgba(255,255,255,0.2);
+    }
+
+    input[type="file"] {
+        display: none;
+    }
+
+    button {
+        margin-top: 15px;
+        padding: 10px 20px;
+        border: none;
+        border-radius: 25px;
+        background: #00c6ff;
+        color: white;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    button:hover {
+        background: #0072ff;
+    }
+
+    .download-btn {
+        background: #28a745;
+    }
+
+    .download-btn:hover {
+        background: #1e7e34;
+    }
+
+    .status {
+        margin-top: 15px;
+        font-size: 14px;
+    }
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+    <h1>📊 Employee Excel Manager</h1>
+
+```
+<form id="uploadForm" action="upload.php" method="post" enctype="multipart/form-data">
+    
+    <label class="upload-box">
+        📁 Click to choose Excel file
+        <input type="file" name="file" required>
+    </label>
+
+    <button type="submit">Upload Excel</button>
+</form>
+
+<a href="download.php">
+    <button class="download-btn">⬇ Download Excel</button>
+</a>
+
+<div class="status" id="statusMsg"></div>
+```
+
+</div>
+
+<script>
+const form = document.getElementById("uploadForm");
+const statusMsg = document.getElementById("statusMsg");
+
+form.addEventListener("submit", function(){
+    statusMsg.innerHTML = "⏳ Uploading...";
+});
+</script>
+
+</body>
+</html>
